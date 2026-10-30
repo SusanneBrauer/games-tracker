@@ -52,7 +52,7 @@ for trophy in loaded_data["game_trophies"]:
         ON CONFLICT(player_id, game_id, trophy_id) DO UPDATE SET
             earned = excluded.earned,
             earned_date = excluded.earned_date
-        """, ("DreamingSnoozles", loaded_data["game_id"], trophy["trophy_id"], trophy["trophy_earned_status"], trophy["trophy_earned_date"])
+        """, (loaded_data["player_id"], loaded_data["game_id"], trophy["trophy_id"], trophy["trophy_earned_status"], trophy["trophy_earned_date"])
     )
 
 connection.commit()

@@ -24,6 +24,7 @@ trophy_game = list(target_user.trophy_titles(limit=1))
 
 for title in trophy_game:
     game_dict = {}
+    game_dict["player_id"] = target_user.online_id
     game_dict["game_id"] = title.np_communication_id
     game_dict["game_title"] = title.title_name
     game_dict["game_trophies"] = []
