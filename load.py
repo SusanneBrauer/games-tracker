@@ -52,6 +52,7 @@ def load_snapshot_to_database(connection, snapshot_path):
         )
 
     connection.commit()
+    return loaded_data["player_id"], loaded_data["game_id"]
 
 if __name__ == "__main__":
     connection = get_connection(db_path= "games_tracker.db")
