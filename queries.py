@@ -30,7 +30,7 @@ if __name__ == "__main__":
     connection = get_connection(db_path= "games_tracker.db")
     try:
         player_trophies = get_player_trophies(connection, player_id= "DreamingSnoozles", game_id= "NPWR39867_00")
-        player_trophy_count = get_trophy_counts(connection, player_id= "DreamingSnoozles", game_id= "NPWR39867_00")
+        player_trophy_count = get_trophy_counts(connection, player_id= "DreamingSnoozles", game_id= "NPWR40773_00")
     finally:
         connection.close()
 
