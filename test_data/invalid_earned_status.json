@@ -1,0 +1,23 @@
+{
+    "player_id": "DreamingSnoozles",
+    "game_id": "NPWR39846_00",
+    "game_title": "test game",
+    "game_trophies": [
+        {
+            "trophy_id": 0,
+            "trophy_name": "test trophy 1",
+            "trophy_type": "platinum",
+            "trophy_description": "Unlocked all trophies.",
+            "trophy_earned_status": false,
+            "trophy_earned_date": null
+        },
+        {
+            "trophy_id": 1,
+            "trophy_name": "test trophy 2",
+            "trophy_type": "bronze",
+            "trophy_description": "Embarked on a journey.",
+            "trophy_earned_status": 2,
+            "trophy_earned_date": "2026-10-26T11:48:11+00:00"
+        }
+    ]
+}
