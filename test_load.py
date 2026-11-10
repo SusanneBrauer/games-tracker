@@ -19,5 +19,25 @@ class LoadTest(unittest.TestCase):
             self.assertEqual(count_games, 0)
             self.assertEqual(count_trophies, 0)
             self.assertEqual(count_progress, 0)
+
+        finally:
+            connection.close()
+
+    def test_loading_valid_snapshot_twice(self):
+        connection = get_connection(":memory:")
+        try:
+            create_tables(connection)
+
+            load_snapshot_to_database(connection,"test_data/valid_test_data.json")
+            load_snapshot_to_database(connection,"test_data/valid_test_data.json")
+
+            count_games = connection.execute("SELECT COUNT(*) FROM games").fetchone()[0]
+            count_trophies = connection.execute("SELECT COUNT(*) FROM trophies").fetchone()[0]
+            count_progress = connection.execute("SELECT COUNT(*) FROM player_progress").fetchone()[0]
+
+            self.assertEqual(count_games, 1)
+            self.assertEqual(count_trophies, 2)
+            self.assertEqual(count_progress, 2)
+
         finally:
             connection.close()
