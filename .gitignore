@@ -17,4 +17,4 @@ data/
 *.sqlite3
 
 #system things
-.DS_Stores
+.DS_Store
