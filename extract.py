@@ -20,8 +20,8 @@ def connect_to_psn():
 
     return target_user
 
-def get_game_list(target_user):
-    account_games = list(target_user.trophy_titles(limit=1))
+def get_game_list(target_user, limit = 1):
+    account_games = list(target_user.trophy_titles(limit=limit))
     return account_games
 
 def build_snapshots(account_games,target_user):
@@ -60,6 +60,12 @@ def save_snapshots(games_data, output_dir = "data"):
         file_path = output_path / f"{title_dict["game_id"]}_{title_dict["player_id"]}.json"
         with open(file_path, 'w', encoding= "utf-8") as file:
             json.dump(title_dict, file, indent= 4)
+
+def get_snapshots(number_of_snapshots: int, output_dir = "data"):
+    target_user = connect_to_psn()
+    account_games = get_game_list(target_user, number_of_snapshots)
+    games_data = build_snapshots(account_games, target_user)
+    save_snapshots(games_data, output_dir)
 
 if __name__ == "__main__":
     target_user = connect_to_psn()

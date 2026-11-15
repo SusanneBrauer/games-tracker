@@ -14,3 +14,6 @@ Automated tests cover:
 - rolling back the entire snapshot load when invalid data causes a failure
 - duplicate prevention
 - updating earned status and dates
+
+## Future Improvements
+- [ ] Track successfully loaded snapshots and skip unchanged files on later runs

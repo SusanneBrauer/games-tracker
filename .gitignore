@@ -15,3 +15,6 @@ data/
 *.db
 *.sqlite
 *.sqlite3
+
+#system things
+.DS_Stores

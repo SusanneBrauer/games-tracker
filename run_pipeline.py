@@ -1,9 +1,10 @@
 from database import get_connection, create_tables
+from extract import get_snapshots
 from load import load_snapshot_to_database
 from queries import get_trophy_counts
 from pathlib import Path
 
-def main(snapshot_dir, database_path):
+def load_snapshot_folder(database_path, snapshot_dir):
     connection = get_connection(db_path=database_path)
     try:
         create_tables(connection)
@@ -18,6 +19,22 @@ def main(snapshot_dir, database_path):
                     print(f"Earned -> {count}")
     finally:
         connection.close()
+
+def main(snapshot_dir, database_path):
+    while True:
+        number_of_imports = input("How many games would you like to import? ")
+        try:
+            number_of_imports = int(number_of_imports)
+        except ValueError:
+            print("Please enter a number.")
+            continue
+        if number_of_imports > 0:
+            break
+        else:
+            print("Please enter a number greater than 0.")
+    get_snapshots(number_of_imports, snapshot_dir)
+    
+    load_snapshot_folder(database_path, snapshot_dir)
 
 if __name__ == "__main__":
     main("data", "games_tracker.db")
